@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8f1d24">
+  <title>ねこ巫女のおみくじ神社</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <div class="scene">
+      <div class="sky"><span>✦</span><span>✧</span><span>✦</span></div>
+      <div class="torii"><i></i><b></b><em></em></div>
+      <div class="lantern lantern-left">灯</div><div class="lantern lantern-right">灯</div>
+      <div class="sakura sakura-a">🌸</div><div class="sakura sakura-b">🌸</div>
+      <header class="brand">
+        <div class="brand-kicker">⛩ ねこ巫女神社 ⛩</div>
+        <h1>おみくじ</h1>
+        <p>今日のあなたに、しあわせのご縁を。</p>
+      </header>
+
+      <section id="home" class="screen active">
+        <div class="mascot-wrap" aria-label="猫耳の巫女さん">
+          <svg class="mascot" viewBox="0 0 220 250" role="img" aria-label="猫耳のちび巫女">
+            <path d="M38 78 24 22 Q22 9 38 20 L76 48 M144 48 183 18 Q199 8 195 27 L181 82" fill="#4b3434" stroke="#2c2024" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M42 70 Q110 20 178 70 L170 150 Q157 205 110 207 Q61 205 49 151Z" fill="#e8c7b1" stroke="#5b4140" stroke-width="5"/>
+            <path d="M48 95 Q56 42 110 45 Q165 43 174 97 Q143 75 111 78 Q77 77 48 95" fill="#b9a29a"/>
+            <path d="M52 91 Q79 75 108 83 Q138 74 168 92 L164 115 Q139 103 111 109 Q80 102 56 117Z" fill="#d8c3b8"/>
+            <ellipse cx="81" cy="137" rx="13" ry="18" fill="#5b493e"/><ellipse cx="145" cy="137" rx="13" ry="18" fill="#5b493e"/>
+            <circle cx="85" cy="131" r="5" fill="white"/><circle cx="149" cy="131" r="5" fill="white"/>
+            <path d="M101 163 Q111 174 123 163" fill="none" stroke="#a85f62" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="61" cy="159" r="9" fill="#e99a9b" opacity=".65"/><circle cx="163" cy="159" r="9" fill="#e99a9b" opacity=".65"/>
+            <path d="M55 194 Q110 174 165 194 L190 248 H30Z" fill="#fff8ec" stroke="#8f1d24" stroke-width="5"/>
+            <path d="M77 190 110 222 143 190 158 248 H62Z" fill="#b8212d"/>
+            <path d="M110 208 98 223 110 239 122 223Z" fill="#f5d78a"/>
+            <path d="M53 194 30 216 47 244 72 215 M167 194 190 216 173 244 148 215" fill="#fff8ec" stroke="#8f1d24" stroke-width="4"/>
+            <path d="M70 54 Q110 33 150 54" fill="none" stroke="#8f1d24" stroke-width="8"/>
+            <path d="M110 44 98 58 110 70 122 58Z" fill="#e8b85a"/>
+            <path d="M38 23 52 40 34 39Z M185 22 169 41 189 38Z" fill="#e6a4a5"/>
+          </svg>
+          <div class="speech">さあ、おみくじを<br>引いてみましょう♪</div>
+        </div>
+        <button id="draw-button" class="primary-button">🌸 おみくじを引く 🌸</button>
+        <p class="small-note">心をこめて、ひとつお選びします。</p>
+      </section>
+
+      <section id="drawing" class="screen" aria-live="polite">
+        <div class="draw-stage">
+          <div class="fortune-box"><span>おみくじ</span><b>✿</b></div>
+          <div class="magic-ring"></div>
+        </div>
+        <h2 class="draw-title">運勢を占っています…</h2>
+        <p class="small-note">鈴の音に願いをこめて</p>
+      </section>
+
+      <section id="result" class="screen" aria-live="polite">
+        <div class="result-sparkle">✦ ✧ ✦</div>
+        <div class="result-paper">
+          <div class="result-label">あなたの今日の運勢は…</div>
+          <h2 id="result-name">大吉</h2>
+          <p id="result-message">素敵な一日になりますように。</p>
+          <div class="seal">ねこ巫女神社</div>
+        </div>
+        <div class="result-mascot">ฅ( ̳• ·̫ • ̳ฅ) <span>おめでとうございます♪</span></div>
+        <button id="again-button" class="primary-button">もう一度引く</button>
+        <button id="home-button" class="sub-button">最初の画面へ</button>
+      </section>
+      <footer>© ねこ巫女神社</footer>
+    </div>
+  </main>
+</body>
+</html>
