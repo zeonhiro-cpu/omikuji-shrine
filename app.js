@@ -79,12 +79,18 @@
     $("draw-title").textContent = "おみくじを開いています…";
     await new Promise(resolve => setTimeout(resolve, 1100));
     const result = choose();
-    $("result-art").src = result.name === "大吉" ? "miko-great.webp" : "miko-paper.webp";
+    const premium = result.effect === "premium";
+    const special = result.effect === "special";
+    $("result-art").src = premium ? "miko-great.webp" : "miko-paper.webp";
+    $("result").classList.toggle("special-luck", special);
+    $("result").classList.toggle("premium-luck", premium);
+    $("result").querySelector(".result-sparkle").textContent = premium ? "✦ ✨ ✦ ✨ ✦" : special ? "🌸 ✦ 🌸" : "✦ ◇ ✦";
+    $("result").querySelector(".result-mascot span").textContent = premium ? "特別なご縁におめでとうございます！" : "おめでとうございます♪";
     $("result-name").textContent = result.name;
     $("result-message").textContent = messages[result.name] || "今日もあなたに、よいご縁がありますように。";
-    $("result").classList.toggle("great-luck", result.name === "大吉");
+    $("result").classList.toggle("great-luck", premium);
     show("result");
-    chime(result.name === "大吉" ? [784,988,1175,1568] : [660,880]);
+    chime(premium ? [523,659,784,1047,1319,1568,2093] : special ? [784,988,1175,1568] : [660,880]);
     busy=false;
     $("draw-button").disabled = false;
   }

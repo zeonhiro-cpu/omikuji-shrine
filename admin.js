@@ -15,6 +15,7 @@
       <div class="fortune-row" data-index="${i}">
         <label class="name-field">結果名称<input class="name-input" maxlength="20" value="${escapeHtml(item.name)}" aria-label="結果名称 ${i+1}"></label>
         <label class="prob-field">確率（%）<input class="prob-input" type="number" min="0" max="100" step="0.1" value="${(item.probability/10).toFixed(1)}" aria-label="確率 ${i+1}"></label>
+        <label class="effect-field">演出<select class="effect-input" aria-label="演出 ${i+1}"><option value="normal" ${item.effect === "normal" ? "selected" : ""}>通常</option><option value="special" ${item.effect === "special" ? "selected" : ""}>特別（桜・金色）</option><option value="premium" ${item.effect === "premium" ? "selected" : ""}>最上級（専用イラスト）</option></select></label>
         <button type="button" class="delete-button" aria-label="削除">削除</button>
       </div>`).join("");
     $("rows").querySelectorAll(".fortune-row").forEach(row => {
@@ -25,6 +26,7 @@
         results[i].probability = e.target.value !== "" && e.target.validity.valid && Number.isFinite(n) ? Math.round(n * 10) : -1;
         validate();
       });
+      row.querySelector(".effect-input").addEventListener("change", e => { results[i].effect = e.target.value; });
       row.querySelector(".delete-button").addEventListener("click", () => {
         results.splice(i, 1); render();
       });
@@ -50,7 +52,7 @@
       $("login-status").textContent = "初期設定を読み込めません。READMEのSQL設定を確認してください。";
       return;
     }
-    results = data.results || [];
+    results = (data.results || []).map(x => ({...x, effect: ["normal","special","premium"].includes(x.effect) ? x.effect : "normal"}));
     $("login-panel").hidden = true;
     $("settings-panel").hidden = false;
     render();
@@ -75,13 +77,13 @@
   });
   $("add-button").addEventListener("click", () => {
     if (results.length >= 20) { $("save-status").textContent = "結果は最大20件までです。"; return; }
-    results.push({name:"新しい結果", probability:0}); render();
+    results.push({name:"新しい結果", probability:0, effect:"normal"}); render();
   });
   $("save-button").addEventListener("click", async () => {
     if (!validate()) return;
     $("save-button").disabled = true;
     $("save-status").textContent = "保存しています…";
-    const clean = results.map(x => ({name:x.name.trim(), probability:x.probability}));
+    const clean = results.map(x => ({name:x.name.trim(), probability:x.probability, effect:x.effect}));
     const { error } = await client.from("app_settings").update({results:clean, updated_at:new Date().toISOString()}).eq("id", 1).select("id").single();
     $("save-status").textContent = error ? "保存に失敗しました。管理者権限とデータベース設定を確認してください。" : "保存しました。公開ページに反映されます。";
     validate();
