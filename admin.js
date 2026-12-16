@@ -22,7 +22,7 @@
       row.querySelector(".name-input").addEventListener("input", e => { results[i].name = e.target.value; validate(); });
       row.querySelector(".prob-input").addEventListener("input", e => {
         const n = Number(e.target.value);
-        results[i].probability = Number.isFinite(n) ? Math.round(n * 10) : -1;
+        results[i].probability = e.target.value !== "" && e.target.validity.valid && Number.isFinite(n) ? Math.round(n * 10) : -1;
         validate();
       });
       row.querySelector(".delete-button").addEventListener("click", () => {
@@ -82,7 +82,7 @@
     $("save-button").disabled = true;
     $("save-status").textContent = "保存しています…";
     const clean = results.map(x => ({name:x.name.trim(), probability:x.probability}));
-    const { error } = await client.from("app_settings").update({results:clean, updated_at:new Date().toISOString()}).eq("id", 1);
+    const { error } = await client.from("app_settings").update({results:clean, updated_at:new Date().toISOString()}).eq("id", 1).select("id").single();
     $("save-status").textContent = error ? "保存に失敗しました。管理者権限とデータベース設定を確認してください。" : "保存しました。公開ページに反映されます。";
     validate();
   });

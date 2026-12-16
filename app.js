@@ -28,20 +28,29 @@
       list.reduce((sum, x) => sum + x.probability, 0) === 1000;
   }
   async function loadSettings() {
-    if (!cfg.supabaseUrl || cfg.supabaseUrl.startsWith("YOUR_") ||
-        !cfg.supabaseAnonKey || cfg.supabaseAnonKey.startsWith("YOUR_") ||
-        !window.supabase) return;
+    if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) throw new Error("接続設定がありません");
+    const client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+    const { data, error } = await client.from("app_settings").select("results").eq("id", 1).single();
+    if (error || !data || !validConfig(data.results)) throw new Error("設定取得失敗");
+    results = data.results;
+  }
+  let busy = false;
+  let audio;
+  function chime(notes) {
     try {
-      const client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
-      const { data, error } = await client.from("app_settings").select("results").eq("id", 1).single();
-      if (!error && data && validConfig(data.results)) results = data.results;
-    } catch (e) { console.warn("設定の読み込みに失敗しました", e); }
+      audio ||= new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+      notes.forEach((hz,i) => {
+        const o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime+i*.15;
+        o.type="sine"; o.frequency.value=hz; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.12,t+.025); g.gain.exponentialRampToValueAtTime(.0001,t+.65); o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+.7);
+      });
+    } catch(e) {}
   }
   function choose() {
     const total = results.reduce((s, x) => s + x.probability, 0);
     if (total !== 1000) return results[0];
     const random = new Uint32Array(1);
-    crypto.getRandomValues(random);
+    do { crypto.getRandomValues(random); } while (random[0] >= 4294967000);
     let point = random[0] % 1000;
     for (const item of results) {
       if (point < item.probability) return item;
@@ -50,17 +59,28 @@
     return results[results.length - 1];
   }
   async function draw() {
+    if (busy) return;
+    busy = true;
     $("draw-button").disabled = true;
+    $("load-error").textContent = "";
+    chime([880,1320]);
+    try { await loadSettings(); } catch(e) {
+      show("home"); $("load-error").textContent = "設定を取得できません。通信を確認してもう一度お試しください。";
+      busy=false; $("draw-button").disabled=false; return;
+    }
     show("drawing");
     await new Promise(resolve => setTimeout(resolve, 2100));
     const result = choose();
     $("result-name").textContent = result.name;
     $("result-message").textContent = messages[result.name] || "今日もあなたに、よいご縁がありますように。";
+    $("result").classList.toggle("great-luck", result.name === "大吉");
     show("result");
+    chime(result.name === "大吉" ? [784,988,1175,1568] : [660,880]);
+    busy=false;
     $("draw-button").disabled = false;
   }
   $("draw-button").addEventListener("click", draw);
   $("again-button").addEventListener("click", draw);
   $("home-button").addEventListener("click", () => show("home"));
-  loadSettings();
+
 })();
