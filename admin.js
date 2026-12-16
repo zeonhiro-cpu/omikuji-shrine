@@ -15,7 +15,7 @@
       <div class="fortune-row" data-index="${i}">
         <label class="name-field">結果名称<input class="name-input" maxlength="20" value="${escapeHtml(item.name)}" aria-label="結果名称 ${i+1}"></label>
         <label class="prob-field">確率（%）<input class="prob-input" type="number" min="0" max="100" step="0.1" value="${(item.probability/10).toFixed(1)}" aria-label="確率 ${i+1}"></label>
-        <label class="effect-field">演出<select class="effect-input" aria-label="演出 ${i+1}"><option value="normal" ${item.effect === "normal" ? "selected" : ""}>通常</option><option value="special" ${item.effect === "special" ? "selected" : ""}>特別（桜・金色）</option><option value="premium" ${item.effect === "premium" ? "selected" : ""}>最上級（専用イラスト）</option></select></label>
+        <label class="effect-field">演出<select class="effect-input" aria-label="演出 ${i+1}"><option value="normal" ${item.effect === "normal" ? "selected" : ""}>通常</option><option value="special" ${item.effect === "special" ? "selected" : ""}>特別（桜・金色）</option><option value="premium" ${item.effect === "premium" ? "selected" : ""}>最上級（専用イラスト）</option><option value="sad" ${item.effect === "sad" ? "selected" : ""}>悲しい（しょんぼり）</option><option value="very-sad" ${item.effect === "very-sad" ? "selected" : ""}>大悲しい（涙・雨）</option></select></label>
         <button type="button" class="delete-button" aria-label="削除">削除</button>
       </div>`).join("");
     $("rows").querySelectorAll(".fortune-row").forEach(row => {
@@ -52,7 +52,7 @@
       $("login-status").textContent = "初期設定を読み込めません。READMEのSQL設定を確認してください。";
       return;
     }
-    results = (data.results || []).map(x => ({...x, effect: ["normal","special","premium"].includes(x.effect) ? x.effect : "normal"}));
+    results = (data.results || []).map(x => ({...x, effect: ["normal","special","premium","sad","very-sad"].includes(x.effect) ? x.effect : "normal"}));
     $("login-panel").hidden = true;
     $("settings-panel").hidden = false;
     render();

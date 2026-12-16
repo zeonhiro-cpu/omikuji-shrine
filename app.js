@@ -79,18 +79,31 @@
     $("draw-title").textContent = "おみくじを開いています…";
     await new Promise(resolve => setTimeout(resolve, 1100));
     const result = choose();
-    const premium = result.effect === "premium";
-    const special = result.effect === "special";
-    $("result-art").src = premium ? "miko-great.webp" : "miko-paper.webp";
-    $("result").classList.toggle("special-luck", special);
-    $("result").classList.toggle("premium-luck", premium);
-    $("result").querySelector(".result-sparkle").textContent = premium ? "✦ ✨ ✦ ✨ ✦" : special ? "🌸 ✦ 🌸" : "✦ ◇ ✦";
-    $("result").querySelector(".result-mascot span").textContent = premium ? "特別なご縁におめでとうございます！" : "おめでとうございます♪";
+    const effect = ["premium","special","sad","very-sad"].includes(result.effect) ? result.effect : "normal";
+    const modes = {
+      normal: ["miko-paper.webp", "✦ ◇ ✦", "おめでとうございます♪", [660,880]],
+      special: ["miko-special-v5.webp", "🌸 ♡ 🌸", "素敵なご縁におめでとう♪", [784,988,1175,1568]],
+      premium: ["miko-premium-v5.webp", "✦ ✨ ✦ ✨ ✦", "最高のご縁におめでとう！！", [523,659,784,1047,1319,1568,2093]],
+      sad: ["miko-sad-v5.webp", "💧 ◇ 💧", "焦らず、ゆっくり過ごしてね。", [523,440,392]],
+      "very-sad": ["miko-very-sad-v5.webp", "☔ 💧 ☔", "明日はきっといい日になりますように。", [440,349,294,262]]
+    };
+    const [art, symbols, greeting, notes] = modes[effect];
+    $("result-art").src = art;
+    $("result").className = "screen " + effect + "-luck";
+    $("result").querySelector(".result-sparkle").textContent = symbols;
+    $("result").querySelector(".result-mascot span").textContent = greeting;
     $("result-name").textContent = result.name;
-    $("result-message").textContent = messages[result.name] || "今日もあなたに、よいご縁がありますように。";
-    $("result").classList.toggle("great-luck", premium);
+    $("result-message").textContent = effect === "sad" ? "今日は無理せず、自分を大切に。" : effect === "very-sad" ? "うまくいかない日もあるよ。あたたかくして休んでね。" : messages[result.name] || "今日もあなたに、よいご縁がありますように。";
     show("result");
-    chime(premium ? [523,659,784,1047,1319,1568,2093] : special ? [784,988,1175,1568] : [660,880]);
+    const layer = $("effect-particles");
+    layer.replaceChildren();
+    if (effect !== "normal") {
+      const chars = effect === "premium" ? ["✦","✨","◆","🎊"] : effect === "special" ? ["🌸","♡","✧"] : ["💧","│"];
+      for(let i=0;i<(effect === "premium" ? 45 : effect === "very-sad" ? 36 : 22);i++) {
+        const el=document.createElement("span"); el.textContent=chars[i%chars.length]; el.style.left=Math.random()*100+"%"; el.style.animationDelay=Math.random()*2+"s"; el.style.animationDuration=2+Math.random()*2+"s"; layer.append(el);
+      }
+    }
+    chime(notes);
     busy=false;
     $("draw-button").disabled = false;
   }

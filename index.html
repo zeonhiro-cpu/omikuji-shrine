@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#8f1d24">
   <title>カシオレ巫女のおみくじ神社</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="app.js?v=3"></script>
+  <script defer src="app.js?v=5"></script>
 </head>
 <body>
   <main class="app-shell">
@@ -38,7 +38,7 @@
         <p class="small-note">鈴の音に願いをこめて</p>
       </section>
 
-      <section id="result" class="screen" aria-live="polite">
+      <section id="result" class="screen" aria-live="polite"><div id="effect-particles" aria-hidden="true"></div>
         <img id="result-art" class="mascot-art" src="miko-paper.webp" alt="おみくじの紙を持つカシオレ巫女">
         <div class="result-sparkle">✦ ✧ ✦</div>
         <div class="result-paper">
