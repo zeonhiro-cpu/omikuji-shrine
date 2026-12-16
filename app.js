@@ -68,9 +68,18 @@
       show("home"); $("load-error").textContent = "設定を取得できません。通信を確認してもう一度お試しください。";
       busy=false; $("draw-button").disabled=false; return;
     }
+    $("draw-art").src = "miko-draw.webp";
+    $("draw-art").classList.add("ringing");
+    $("draw-title").textContent = "運勢を占っています…";
     show("drawing");
+    chime([660,880,660,1100]);
     await new Promise(resolve => setTimeout(resolve, 2100));
+    $("draw-art").classList.remove("ringing");
+    $("draw-art").src = "miko-paper.webp";
+    $("draw-title").textContent = "おみくじを開いています…";
+    await new Promise(resolve => setTimeout(resolve, 1100));
     const result = choose();
+    $("result-art").src = result.name === "大吉" ? "miko-great.webp" : "miko-paper.webp";
     $("result-name").textContent = result.name;
     $("result-message").textContent = messages[result.name] || "今日もあなたに、よいご縁がありますように。";
     $("result").classList.toggle("great-luck", result.name === "大吉");
