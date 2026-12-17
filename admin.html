@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#8f1d24">
   <title>おみくじ設定 | 管理者</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style-v6.css">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="admin.js?v=5"></script>
+  <script defer src="effects-v6.js"></script>
+  <script defer src="admin-v6.js"></script>
 </head>
 <body>
   <main class="admin-shell">
     <header class="admin-heading">
       <div class="brand-kicker">⛩ カシオレ巫女神社 ⛩</div>
       <h1>おみくじ設定</h1>
-      <p>管理者専用ページ</p>
+      <p>管理者専用ページ · Ver.6</p>
     </header>
     <section id="setup-warning" class="notice" hidden>
       Supabaseの接続設定がまだありません。READMEの手順に沿って <code>config.js</code> を設定してください。
@@ -29,7 +30,7 @@
     </section>
     <section id="settings-panel" class="panel" hidden>
       <div class="settings-top">
-        <div><h2>運勢と当選確率</h2><p class="muted">確率は0.1%単位、合計100.0%に設定してください。</p></div>
+        <div><h2>おみくじ・演出・配信特典</h2><p class="muted">確率は0.1%単位で合計100.0%。配信特典は空欄なら表示しません。</p></div>
         <button id="logout-button" class="sub-button">ログアウト</button>
       </div>
       <div id="rows" class="fortune-rows"></div>

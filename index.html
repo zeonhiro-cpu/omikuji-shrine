@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#8f1d24">
   <title>カシオレ巫女のおみくじ神社</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style-v6.css">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="app.js?v=5"></script>
+  <script defer src="effects-v6.js"></script>
+  <script defer src="app-v6.js"></script>
 </head>
 <body>
   <main class="app-shell">
@@ -47,11 +48,15 @@
           <p id="result-message">素敵な一日になりますように。</p>
           <div class="seal">カシオレ巫女神社</div>
         </div>
+        <div id="reward-card" class="reward-card" hidden>
+          <div class="reward-heading"><span aria-hidden="true">🎁</span> 配信特典</div>
+          <p id="reward-name"></p>
+        </div>
         <div class="result-mascot"><span>おめでとうございます♪</span></div>
         <button id="again-button" class="primary-button">もう一度引く</button>
         <button id="home-button" class="sub-button">最初の画面へ</button>
       </section>
-      <footer>© カシオレ巫女神社</footer>
+      <footer>© カシオレ巫女神社 · Ver.6</footer>
     </div>
   </main>
 </body>
