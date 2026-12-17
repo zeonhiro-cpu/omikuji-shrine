@@ -9,29 +9,32 @@
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="effects-v6.js"></script>
-  <script defer src="admin-v6.js"></script>
+  <script defer src="admin-v64.js"></script>
 </head>
 <body>
   <main class="admin-shell">
     <header class="admin-heading">
       <div class="brand-kicker">⛩ カシオレ巫女神社 ⛩</div>
       <h1>おみくじ設定</h1>
-      <p>管理者専用ページ · Ver.6</p>
+      <p>管理者専用ページ · Ver.6.4</p>
     </header>
     <section id="setup-warning" class="notice" hidden>
       Supabaseの接続設定がまだありません。READMEの手順に沿って <code>config.js</code> を設定してください。
     </section>
     <section id="login-panel" class="panel">
       <h2>管理者ログイン</h2>
-      <label>メールアドレス<input id="email" type="email" autocomplete="username"></label>
-      <label>パスワード<input id="password" type="password" autocomplete="current-password"></label>
-      <button id="login-button" class="primary-button">ログイン</button>
+      <form id="login-form">
+        <label>アカウント名<input id="account-name" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="アカウント名" required></label>
+        <label>パスワード<input id="password" type="password" autocomplete="current-password" required></label>
+        <button id="login-button" class="primary-button" type="submit">ログイン</button>
+      </form>
+      <p class="muted tiny">従来の管理者は登録済みメールアドレスでもログインできます。</p>
       <p id="login-status" class="status" aria-live="polite"></p>
     </section>
     <section id="settings-panel" class="panel" hidden>
       <div class="settings-top">
         <div><h2>おみくじ・演出・配信特典</h2><p class="muted">確率は0.1%単位で合計100.0%。配信特典は空欄なら表示しません。</p></div>
-        <button id="logout-button" class="sub-button">ログアウト</button>
+        <div><p class="muted tiny" id="account-display"></p><button id="logout-button" class="sub-button">ログアウト</button></div>
       </div>
       <div id="rows" class="fortune-rows"></div>
       <button id="add-button" class="add-button">＋ 結果を追加</button>
