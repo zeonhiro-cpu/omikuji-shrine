@@ -22,6 +22,9 @@
     #doki-text[hidden]{display:none!important}
     @keyframes doki-pulse{from{transform:rotate(-5deg) scale(1)}to{transform:rotate(-5deg) scale(1.07)}}
     @media(prefers-reduced-motion:reduce){#doki-text{animation:none}}
+    .scene footer.omikuji-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:12px 16px;border-top:1px solid #ebcfb6;background:#fff8ee}
+    .omikuji-footer a{display:inline-block;color:#8f2440;text-decoration:underline;font-weight:700;padding:8px 4px;font-size:12px}
+    .omikuji-footer a:focus-visible{outline:2px solid #8f2440;outline-offset:3px;border-radius:4px}
   </style>
 </head>
 <body>
@@ -69,7 +72,7 @@
         <button id="again-button" class="primary-button">もう一度引く</button>
         <button id="home-button" class="sub-button">最初の画面へ</button>
       </section>
-      <footer>© カシオレ巫女神社 · Ver.6.5</footer>
+      <footer class="omikuji-footer"><span>© カシオレ巫女神社 · Ver.6.6</span><a href="admin.html">管理画面</a></footer>
     </div>
   </main>
 </body>
