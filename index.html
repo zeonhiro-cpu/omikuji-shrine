@@ -2,15 +2,17 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#8f1d24">
   <title>カシオレ巫女のおみくじ神社</title>
   <link rel="stylesheet" href="style-v6.css">
-  <link rel="preload" as="image" href="miko-doki-v61.webp">
+  <link rel="stylesheet" href="style-v67.css">
+  <link rel="preload" as="image" href="miko-v67-doki.webp">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="effects-v65.js"></script>
-  <script defer src="app-v65.js"></script>
+  <script defer src="omikuji-rattle-v67.js"></script>
+  <script defer src="app-v67.js"></script>
   <style>
     .draw-stage{position:relative}
     #doki-text{position:absolute;z-index:2;left:4%;top:5%;margin:0;padding:3px 10px 5px;
@@ -29,7 +31,7 @@
 </head>
 <body>
   <main class="app-shell">
-    <div class="scene">
+    <div class="scene" id="app-scene" data-screen="home" data-reward="none">
       <div class="sky"><span>✦</span><span>✧</span><span>✦</span></div>
       
       
@@ -41,8 +43,8 @@
       </header>
 
       <section id="home" class="screen active">
-        <div class="mascot-wrap" aria-label="猫耳の巫女さん">
-          <img class="mascot-art" src="miko-home.webp" alt="赤と白の巫女服のカシオレ">
+        <div class="mascot-wrap portrait-frame" aria-label="猫耳の巫女さん">
+          <img class="mascot-art" src="miko-v67-home.webp" width="1080" height="1350" fetchpriority="high" alt="赤と白の巫女服のカシオレ">
           
         </div>
         <button id="draw-button" class="primary-button">🌸 おみくじを引く 🌸</button>
@@ -50,13 +52,17 @@
       </section>
 
       <section id="drawing" class="screen" aria-live="polite">
-        <div class="draw-stage"><img id="draw-art" class="mascot-art" src="miko-draw.webp" alt="神社で鈴を振るカシオレ巫女"><span id="doki-text" hidden aria-hidden="true">ドキドキ…♡</span></div>
+        <div class="draw-stage portrait-frame">
+          <img id="draw-art" class="mascot-art" src="miko-v67-box.webp" width="1080" height="1350" alt="おみくじ箱を両手で持って振るカシオレ巫女">
+          <video id="shake-video" src="miko-v67-box.mp4" poster="miko-v67-box.webp" muted playsinline webkit-playsinline preload="auto" aria-hidden="true" hidden></video>
+          <span id="doki-text" hidden aria-hidden="true">ドキドキ…♡</span>
+        </div>
         <h2 id="draw-title" class="draw-title">運勢を占っています…</h2>
-        <p id="draw-note" class="small-note">鈴の音に願いをこめて</p>
+        <p id="draw-note" class="small-note">おみくじ箱に願いをこめて</p>
       </section>
 
       <section id="result" class="screen" aria-live="polite"><div id="effect-particles" aria-hidden="true"></div>
-        <img id="result-art" class="mascot-art" width="1280" height="800" decoding="async" alt="おみくじの結果を伝えるカシオレ巫女">
+        <div class="result-portrait portrait-frame"><img id="result-art" class="mascot-art" width="1280" height="800" decoding="async" alt="おみくじの結果を伝えるカシオレ巫女"></div>
         <div class="result-sparkle">✦ ✧ ✦</div>
         <div class="result-paper">
           <div class="result-label">あなたの今日の運勢は…</div>
@@ -69,10 +75,12 @@
           <p id="reward-name"></p>
         </div>
         <div class="result-mascot"><span>おめでとうございます♪</span></div>
-        <button id="again-button" class="primary-button">もう一度引く</button>
-        <button id="home-button" class="sub-button">最初の画面へ</button>
+        <div class="result-actions">
+          <button id="again-button" class="primary-button">もう一度引く</button>
+          <button id="home-button" class="sub-button">最初の画面へ</button>
+        </div>
       </section>
-      <footer class="omikuji-footer"><span>© カシオレ巫女神社 · Ver.6.6</span><a href="admin.html">管理画面</a></footer>
+      <footer class="omikuji-footer"><span>© カシオレ巫女神社 · Ver.6.7</span><a href="admin.html">管理画面</a></footer>
     </div>
   </main>
 </body>
