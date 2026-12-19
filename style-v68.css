@@ -1,0 +1,54 @@
+/* iPhone 11+ portrait layout. A 4:5 home/drawing art window sits inside the responsive
+   ~9:19.5 smartphone page; preserve the UI and allow normal page scrolling
+   for smaller displays, accessibility text scaling and long reward names. */
+.app-shell{max-width:480px;padding:0;margin:0 auto;width:100%}
+.scene#app-scene{display:flex;flex-direction:column;isolation:isolate;min-height:100vh;min-height:100svh;border:0;border-radius:0;overflow:hidden;position:relative;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(180deg,#fbdde2,#fff4e6 52%,#fbe9cc);box-shadow:0 8px 28px #5b2a2830}
+#app-scene .brand{flex:none;padding:10px 12px 6px}
+#app-scene .brand-kicker{font-size:11px;letter-spacing:.12em}
+#app-scene .brand h1{font-size:clamp(30px,8vw,42px);line-height:1.1;margin:5px 0}
+#app-scene .brand p{font-size:11px;line-height:1.45}
+#app-scene .screen{flex:1 0 auto;padding:8px 10px 12px;gap:9px;min-height:0}
+#app-scene .screen.active{justify-content:center}
+#app-scene .portrait-frame{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;aspect-ratio:4/5;flex:none;align-self:center;width:100%;max-width:420px;height:auto;border:3px solid #e7be73;border-radius:20px;background:#f8dfcf;margin:0;box-shadow:0 6px 18px #9037403a;display:block}
+#app-scene #home .portrait-frame,#app-scene #drawing .portrait-frame{width:min(100%,420px,max(224px,calc((100vh - 202px)*.8)));width:min(100%,420px,max(224px,calc((100svh - 202px)*.8)))}
+#app-scene .portrait-frame .mascot-art,#app-scene .portrait-frame video{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;object-fit:cover;object-position:50% 50%;border:0;border-radius:0;box-shadow:none;margin:0}
+#app-scene .portrait-frame video{z-index:2}
+/* The video animates the arms and box only; static fallback is never shaken. */
+#app-scene .draw-stage .ringing{animation:none;scale:1;transform:none}
+#app-scene #doki-text{z-index:3;font-size:clamp(17px,5.2vw,27px)}
+#app-scene .primary-button{width:100%;max-width:420px;min-height:48px;padding:10px 15px;font-size:clamp(15px,4.4vw,18px);border-width:2px}
+#app-scene .small-note{font-size:12px;margin:2px 0;line-height:1.5}
+#app-scene #load-error:empty{display:none}
+#app-scene #load-error{margin:0;font-size:13px;color:#9f2633;max-width:420px}
+#app-scene .draw-title{font-size:clamp(18px,5vw,23px);margin:0;line-height:1.25}
+#app-scene[data-screen="result"] .brand{display:block}
+#app-scene #result{padding:10px 10px 12px;gap:7px;justify-content:center}
+/* Results preserve the entire original 1280x800 picture, not the portrait crop. */
+#app-scene #result .result-portrait,
+#app-scene[data-reward="yes"] #result .result-portrait{width:100%;max-width:420px;aspect-ratio:8/5;height:auto}
+#app-scene #result .result-portrait .mascot-art{object-fit:contain;object-position:50% 50%}
+@media(max-height:650px){#app-scene[data-screen="result"] .brand{display:none}}
+#app-scene .result-sparkle{font-size:16px;letter-spacing:6px;line-height:1.1;margin:0}
+#app-scene .result-paper{max-width:420px;width:100%;padding:8px 10px;border-width:3px}
+#app-scene .result-label{font-size:11px}
+#app-scene #result-name{font-size:clamp(26px,8vw,42px);line-height:1.18;margin:4px 0;overflow-wrap:anywhere;word-break:break-word}
+#app-scene #result-message{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+#app-scene .seal{font-size:9px;margin-top:4px}
+#app-scene .reward-card{max-width:420px;padding:6px 10px;border-width:1.5px}
+#app-scene .reward-heading{font-size:11px}
+#app-scene #reward-name{font-size:clamp(15px,4.5vw,19px);line-height:1.25;margin:2px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+#app-scene .result-mascot{font-size:12px;line-height:1.3;margin:0}
+#app-scene .sub-button{min-height:42px;margin:0;padding:9px 18px;font-size:13px}
+#app-scene .omikuji-footer{flex:none;position:relative;z-index:4;min-height:43px;padding:4px max(10px,env(safe-area-inset-right,0px)) max(4px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));gap:3px 10px;font-size:10px}
+#app-scene .omikuji-footer a{display:inline-flex;align-items:center;min-height:40px;padding:4px 6px}
+@media(max-width:360px){#app-scene .screen{padding-inline:8px}#app-scene #result{padding-inline:8px}#app-scene .portrait-frame{border-width:2px;border-radius:16px}}
+@media(min-width:481px){.app-shell{padding:10px}.scene#app-scene{border:3px solid #d9b66d;border-radius:25px;min-height:calc(100svh - 20px)}}
+@media(prefers-reduced-motion:reduce){#app-scene .draw-stage .ringing{animation:none;scale:1}#app-scene #doki-text{animation:none}}
+
+/* Keep the existing visual distinction between result effect categories. */
+#app-scene #result.premium-luck .result-portrait{border-color:#e9b23a;box-shadow:0 0 28px #ffca3988}
+#app-scene #result.special-luck .result-portrait{border-color:#e9b36a;box-shadow:0 0 24px #f09abc99}
+#app-scene #result.sad-luck .result-portrait,#app-scene #result.very-sad-luck .result-portrait{border-color:#8ba8cd;box-shadow:0 0 20px #7c98c955}
+
+#app-scene .result-actions{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:8px;width:100%;max-width:420px;align-items:stretch}
+#app-scene .result-actions .primary-button,#app-scene .result-actions .sub-button{width:100%;min-height:48px;white-space:normal;padding-inline:5px;line-height:1.3}
