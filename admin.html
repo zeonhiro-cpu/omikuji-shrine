@@ -9,14 +9,25 @@
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="effects-v69.js"></script>
-  <script defer src="admin-v69.js"></script>
+  <script defer src="admin-v693.js"></script>
+  <style>
+    .auto-all-button{margin:6px 0 8px;color:#8f1d24;background:#fff2de;border-color:#d5a75d}
+    .prob-field .prob-mode{display:inline-block;vertical-align:baseline;margin-left:3px;border-radius:4px;padding:0 3px;line-height:1.45;font-size:9px;color:#806c59;background:#efe4d4}
+    .prob-mode[data-mode="auto"]{color:#286744;background:#d6ebd9}
+    .prob-mode[data-mode="invalid"]{color:#b1262f;background:#ffe0e0}
+    .fortune-row input.prob-input[data-mode="auto"]{background:#edf6ef;color:#245f3b;border-color:#9ec8a7}
+    .fortune-row input.prob-input[data-mode="auto"]::placeholder{color:#497b54;opacity:1}
+    .fortune-row input.prob-input[data-mode="invalid"]{border-color:#bd3944;background:#fff2f2}
+    #distribution-summary{margin:6px 0 0}
+    @media(max-width:380px){.prob-field .prob-mode{margin-left:2px;padding:0 2px;font-size:9px}}
+  </style>
 </head>
 <body>
   <main class="admin-shell">
     <header class="admin-heading">
       <div class="brand-kicker">⛩ カシオレ巫女神社 ⛩</div>
       <h1>おみくじ設定</h1>
-      <p>管理者専用ページ · Ver.6.9</p>
+      <p>管理者専用ページ · Ver.6.9.3</p>
     </header>
     <section id="setup-warning" class="notice" hidden>
       Supabaseの接続設定がまだありません。READMEの手順に沿って <code>config.js</code> を設定してください。
@@ -33,13 +44,15 @@
     </section>
     <section id="settings-panel" class="panel" hidden>
       <div class="settings-top">
-        <div><h2>おみくじ・演出・配信特典</h2><p class="muted">確率は0.1%単位で合計100.0%。配信特典は空欄なら表示しません。</p></div>
+        <div><h2>おみくじ・演出・配信特典</h2><p class="muted">確率を指定しない項目は空欄にすると、残りを均等に自動配分します（0.1%単位）。0%は指定として扱います。配信特典は空欄なら表示しません。</p></div>
         <div><p class="muted tiny" id="account-display"></p><button id="logout-button" class="sub-button">ログアウト</button></div>
       </div>
+      <button id="auto-all-button" type="button" class="add-button auto-all-button">全項目を自動配分にする</button>
       <div id="rows" class="fortune-rows"></div>
       <button id="add-button" class="add-button">＋ 結果を追加</button>
       <div class="total-box">
         <span>確率の合計</span><strong id="total">0.0%</strong>
+        <p id="distribution-summary" class="muted" aria-live="polite"></p>
         <p id="validation" class="status" aria-live="polite">設定を確認してください。</p>
       </div>
       <button id="save-button" class="primary-button" disabled>設定を保存・全員に反映</button>
